@@ -12,10 +12,14 @@
 !ClockifyRaportti.iss
 !ClockifyRaportti-mac.spec
 !build_macos.sh
+!ClockifyRaportti-linux.spec
+!build_linux.sh
 !.env.example
 build/
 dist/
 __pycache__/
 *.pyc
 *.dmg
+*.tar.gz
 .venv-build-macos/
+.venv-build-linux/

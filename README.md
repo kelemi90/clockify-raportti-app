@@ -34,6 +34,25 @@ Rakennus vaatii Python 3:n ja Xcode Command Line Tools:in. Komento luo asennuspa
 `dist/ClockifyRaportti-1.0.0.dmg`. Kaksoisklikkaa DMG-tiedostoa ja vedä
 `ClockifyRaportti.app` Kansioihin.
 
+### Linux-rakennus
+
+Linuxissa aja terminaalissa projektikansion juuresta:
+
+```sh
+chmod +x build_linux.sh
+./build_linux.sh
+```
+
+Rakennus vaatii Python 3:n sekä Python-virtuaaliympäristön ja PyInstallerin
+järjestelmäriippuvuudet (esimerkiksi Debian/Ubuntu:ssa `python3-venv` ja `binutils`).
+Komento luo x86_64-järjestelmille `dist/ClockifyRaportti-linux-x86_64.tar.gz`-paketin.
+Pura paketti ja käynnistä ohjelma:
+
+```sh
+tar -xzf dist/ClockifyRaportti-linux-x86_64.tar.gz
+./ClockifyRaportti/ClockifyRaportti
+```
+
 ### Käyttö
 
 `dist`-kansiossa löytyy `ClockifyRaportti.exe`, joka on itse sovellus. Kaksoisnapsauttamalla käynnistät sovelluksen.
@@ -78,10 +97,14 @@ Henkilökohtaiset raportit tallennetaan samaan kansioon, ja tiedostonimessä on 
 | `clockify_app.py` | Sovellus, jossa valinnat tehdään valikoista |
 | `clockify_raportti.py` | Clockify-haku ja PDF-raportin muodostus (toimii myös komentoriviltä) |
 | `build_exe.bat` | Rakentaa sovelluksen ja asennuspaketin |
+| `build_linux.sh` | Rakentaa Linuxin itsenäisen arkistopaketin |
 | `requirements.txt` | Tarvittavat Python-paketit |
 | `ClockifyRaportti.spec` | PyInstallerin rakennusasetukset |
+| `ClockifyRaportti-linux.spec` | Linux-PyInstallerin rakennusasetukset |
 | `ClockifyRaportti.iss` | Inno Setup -asennuspaketin asetukset |
 
 `.env` sisältää API-avaimen, eikä sitä saa lisätä Gitiin. `.gitignore` estää sen oletuksena.
 Asennetussa sovelluksessa avain tallennetaan käyttäjäkohtaisesti `%LOCALAPPDATA%\ClockifyRaportti\.env`-tiedostoon.
 macOS-asennuksen avain tallennetaan `~/Library/Application Support/ClockifyRaportti/.env`-tiedostoon.
+Linux-paketin avain tallennetaan `$XDG_CONFIG_HOME/ClockifyRaportti/.env`-tiedostoon,
+tai `~/.config/ClockifyRaportti/.env`-tiedostoon, jos `XDG_CONFIG_HOME` ei ole asetettu.

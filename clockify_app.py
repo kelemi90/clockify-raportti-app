@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Clockify-raporttisovellus: valinnat nuolinäppäimillä ja Enterillä.
-Käyttää clockify_raportti.py:n funktioita. Paketoidaan .exe:ksi build_exe.bat:lla.
+Käyttää clockify_raportti.py:n funktioita. Paketoidaan Windows-, macOS- ja Linux-rakennuksilla.
 """
 import os
 import re
@@ -29,6 +29,11 @@ def base_dir() -> Path:
     if getattr(sys, "frozen", False):
         if sys.platform == "darwin":
             return Path.home() / "Library" / "Application Support" / "ClockifyRaportti"
+        if sys.platform.startswith("linux"):
+            config_home = os.environ.get("XDG_CONFIG_HOME")
+            if config_home:
+                return Path(config_home) / "ClockifyRaportti"
+            return Path.home() / ".config" / "ClockifyRaportti"
         app_data = os.environ.get("LOCALAPPDATA")
         if app_data:
             return Path(app_data) / "ClockifyRaportti"
@@ -94,7 +99,7 @@ def choose_period():
 
 
 def browse_folder(initial: Path):
-    """Avaa Windowsin kansionvalintaikkunan. Jos se ei onnistu, kysytään polku tekstinä."""
+    """Avaa kansionvalintaikkunan, jos käytettävissä. Muuten kysytään polku tekstinä."""
     try:
         import tkinter as tk
         from tkinter import filedialog
@@ -211,6 +216,9 @@ def run():
         elif sys.platform == "darwin" and ask(questionary.confirm(
                 "Avataanko raporttikansio?", default=True)):
             subprocess.run(["open", str(out_dir)], check=False)
+        elif sys.platform.startswith("linux") and ask(questionary.confirm(
+                "Avataanko raporttikansio?", default=True)):
+            subprocess.run(["xdg-open", str(out_dir)], check=False)
     else:
         out = out_dir / f"{report_base}.pdf"
         c.build_pdf(users, ws["name"], start, end, str(out), names, period_label=label)
@@ -220,6 +228,8 @@ def run():
             os.startfile(out)  # noqa: S606
         elif sys.platform == "darwin" and ask(questionary.confirm("Avataanko PDF?", default=True)):
             subprocess.run(["open", str(out)], check=False)
+        elif sys.platform.startswith("linux") and ask(questionary.confirm("Avataanko PDF?", default=True)):
+            subprocess.run(["xdg-open", str(out)], check=False)
 
 
 def pause():
