@@ -46,12 +46,17 @@ chmod +x build_linux.sh
 Rakennus vaatii Python 3:n sekä Python-virtuaaliympäristön ja PyInstallerin
 järjestelmäriippuvuudet (esimerkiksi Debian/Ubuntu:ssa `python3-venv` ja `binutils`).
 Komento luo x86_64-järjestelmille `dist/ClockifyRaportti-linux-x86_64.tar.gz`-paketin.
+Laajaa yhteensopivuutta varten julkaisu kannattaa rakentaa Ubuntu 22.04:ssa; näin
+tehty paketti vaatii GLIBC 2.35:n tai uudemman.
 Pura paketti ja käynnistä ohjelma:
 
 ```sh
 tar -xzf dist/ClockifyRaportti-linux-x86_64.tar.gz
 ./ClockifyRaportti/ClockifyRaportti
 ```
+
+#### Note
+Linux-paketti ei sovellu ARM64-laitteille.
 
 ### Käyttö
 
